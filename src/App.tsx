@@ -13,13 +13,14 @@ import { motion, AnimatePresence } from "motion/react";
 import ContractEngine from './components/ContractEngine';
 import { VoiceVisualizer } from './components/VoiceVisualizer';
 import DraftingPage from './components/DraftingPage';
+import { EssayGenerator } from './components/EssayGenerator';
 
 const INPUT_SAMPLE_RATE = 16000;
 const OUTPUT_SAMPLE_RATE = 24000;
 const FRAME_RATE = 2; 
 const JPEG_QUALITY = 0.6;
 
-type AppView = 'home' | 'reading-room' | 'command' | 'tele-prompt' | 'system-prompt' | 'clients' | 'consult' | 'archive' | 'interaction-feed' | 'drafting' | 'convert' | 'knowledge' | 'brain-manager' | 'contract';
+type AppView = 'home' | 'reading-room' | 'command' | 'tele-prompt' | 'system-prompt' | 'clients' | 'consult' | 'archive' | 'interaction-feed' | 'drafting' | 'convert' | 'knowledge' | 'brain-manager' | 'contract' | 'essay-generator';
 
 interface TelePromptItem {
   id: string;
@@ -2722,7 +2723,8 @@ Please provide an extremely precise, professional, and well-organized legal resp
     { id: 'knowledge', label: 'Knowledge' },
     { id: 'brain-manager', label: 'Brain' },
     { id: 'archive', label: 'Archive' },
-    { id: 'interaction-feed', label: 'Feed' }
+    { id: 'interaction-feed', label: 'Feed' },
+    { id: 'essay-generator', label: 'Essay' }
   ];
 
   return (
@@ -5315,6 +5317,10 @@ Please provide an extremely precise, professional, and well-organized legal resp
 
                 </div>
               </div>
+            )}
+
+            {view === 'essay-generator' && (
+              <EssayGenerator />
             )}
 
           {/* GLOBAL HARDWARE DOCK - Only show in Advocate Portal */}
